@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	color: #0c2931;
+	background: #fff;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	--ink: #0c2931;
+	--muted: #64757a;
+	--line: #e4e9e9;
+	--sidebar: #f3f5f5;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+	margin: 0;
+	min-width: 320px;
+	color: var(--ink);
+	background: #fff;
+	font-family: inherit;
+	line-height: 1.6;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+::selection { color: #fff; background: var(--ink); }
+
+/* Documentation page structure */
+.layout, .page-layout, .app { min-height: 100vh; background: #fff; }
+aside, .sidebar, .side-nav {
+	color: var(--ink);
+	background: var(--sidebar);
+	border-right: 1px solid var(--line);
+}
+main, .main-content, .content { background: #fff; }
+header, .topbar, .site-header {
+	background: #fff;
+	border-bottom: 1px solid var(--line);
+}
+h1, h2, h3, h4, h5, h6 {
+	color: var(--ink);
+	font-weight: 600;
+	letter-spacing: -.035em;
+	line-height: 1.2;
+}
+h1 { font-size: clamp(2rem, 4vw, 3rem); }
+h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+p, .description, .muted { color: var(--muted); }
+
+/* Consistent responsive grid for brand color samples */
+.swatches, .color-swatches, .colors-grid, .palette-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 16px;
+	align-items: stretch;
+}
+.swatch, .color-swatch, .color-card {
+	min-width: 0;
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	box-shadow: 0 2px 8px rgba(12, 41, 49, .04);
+}
+.swatch-color, .color-preview { min-height: 112px; }
+.swatch-info, .color-details, .swatch-label {
+	padding: 14px 16px;
+	color: var(--ink);
+}
+.swatch-info code, .color-details code, .swatch-label code {
+	color: var(--muted);
+	font-size: .875rem;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+	outline: 3px solid rgba(12, 41, 49, .3);
+	outline-offset: 3px;
+}
+@media (max-width: 720px) {
+	.swatches, .color-swatches, .colors-grid, .palette-grid {
+		grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+		gap: 12px;
+	}
+}
